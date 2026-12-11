@@ -1,45 +1,160 @@
-# BriefReady Frontend (React + Vite + Tailwind CSS)
+# BriefReady — Frontend Application
 
-Turn vague client project requests into clear, traceable briefs, deliverables checklists, and prioritized clarification questions.
+Turn vague client project requests into clear, traceable project briefs, deliverables checklists, and prioritized clarification questions.
 
-## Implemented Freelancer & Client Workflow
+This repository contains the complete **React + Vite + Tailwind CSS** frontend covering the Freelancer workflow (Steps 1–10), the Client Guided Intake flow, automated tests, and an offline-capable discovery engine ready to connect to Supabase Edge Functions + Gemini API.
 
-1. **Step 1 – Role Selection** (`RoleSelectionPage`): Choose **I am a Freelancer** or **I am a Client/User**.
-2. **Step 2 – Freelancer Dashboard** (`DashboardPage`): Welcome banner, New Project CTA, KPI summary (Total, Completed, Needing Clarification), and Recent Projects.
-3. **Step 3 – Create New Project** (`CreateProjectPage`): Project name, optional client name, project category, optional description, and Continue.
-4. **Step 4 – Enter Client Request** (`EnterRequestPage`): Large textarea with 4,000-character limit counter, sample request quick-fill pills, explicit privacy notice, and **Analyse** button. Original request text is preserved immutably.
-5. **Step 5 – Analysis Results** (`AnalysisResultsTab`): Side-by-side layout displaying the unchanged original request (with clickable green/amber inline highlights) beside Confirmed, Unclear, and Missing findings. Freelancers can edit labels, add manual findings, or dismiss items.
-6. **Step 6 – Project Brief** (`ProjectBriefTab`): Six structured sections built strictly from confirmed findings, with unconfirmed slots showing `"To be confirmed"`. Editable, saveable, copyable, and downloadable as `.md`.
-7. **Step 7 – Deliverables Checklist** (`DeliverablesTab`): Separated into Confirmed Deliverables, Items to Be Confirmed, and Missing Deliverables with inline editing, completion checkboxes, custom add, and one-click copy.
-8. **Step 8 – Client Clarification Questions** (`QuestionsTab`): Prioritized questions (High / Medium / Standard) with inline editing, up/down reordering, removal, selection checkboxes, custom question addition, and formatted copy-to-clipboard.
-9. **Step 9 – Client Answers & Re-analysis** (`ReanalysisTab`): Paste a client's reply or enter per-question answers and click **Submit Answers** to re-analyze while preserving the original request, updating findings/brief/checklist/questions and recording round history.
-10. **Step 10 – My Projects** (`MyProjectsPage`): Search, status filters, sorting, View Project, Edit / Reopen Project, and safe Delete confirmation.
+---
 
-## Running Locally (Windows)
+## Quick Start on a Brand-New Computer
 
-Double-click [`start-briefready.bat`](./start-briefready.bat) to automatically install dependencies (if needed), start the local server, and open BriefReady in your browser.
+Follow these steps in order so every file and dependency installs cleanly with zero missing packages.
 
-Or run manually from PowerShell / Terminal inside `briefready/`:
+### Step 1: Install Required Tools
 
-```powershell
-# Use npm.cmd in Windows PowerShell if npm.ps1 execution policy is restricted:
-npm.cmd install
-npm.cmd run dev
+You only need **two** tools installed on the new computer:
+
+1. **Node.js (LTS — v20 or newer recommended)**
+   - **Download:** [https://nodejs.org/](https://nodejs.org/) (choose the **LTS** installer and keep default settings, including *"Add to PATH"*).
+   - **Or via Windows Terminal (`winget`):**
+     ```powershell
+     winget install OpenJS.NodeJS.LTS --source winget --accept-source-agreements --accept-package-agreements
+     ```
+2. **Git**
+   - **Download:** [https://git-scm.com/downloads](https://git-scm.com/downloads)
+   - **Or via Windows Terminal (`winget` — no admin prompt needed with MinGit):**
+     ```powershell
+     winget install Git.MinGit --source winget --accept-source-agreements --accept-package-agreements
+     ```
+   - *(macOS users: run `brew install node git` or install Xcode Command Line Tools + Node.js LTS.)*
+
+> **Important:** After installing Git or Node.js, **close and reopen** your terminal / PowerShell window so Windows loads the updated `PATH`.
+
+Verify both are installed:
+```bash
+git --version
+node -v
+npm -v
+```
+*(If Windows PowerShell blocks `npm`, use `npm.cmd -v` — see Troubleshooting below.)*
+
+---
+
+### Step 2: Download (Clone) the Repository
+
+Open a terminal in the folder where you want the project saved and run:
+
+```bash
+git clone https://github.com/mohanmurali007/briefready.git
+cd briefready
 ```
 
-## Sharing via GitHub or ZIP (Without Missing Files)
+*(Alternative without Git: On GitHub, click **Code → Download ZIP**, extract the ZIP folder, and open a terminal inside the extracted `briefready` folder.)*
 
-- Commit/share everything in `briefready/` **except** `node_modules/` and `dist/` (already excluded in `.gitignore`).
-- Always include `package.json`, `package-lock.json`, `vite.config.js`, `index.html`, and `src/`.
-- The receiving teammate only needs Node.js LTS installed, then runs `npm install` (or double-clicks `start-briefready.bat`).
+---
 
-## Running Tests & Production Build
+### Step 3: Install All Project Dependencies
 
-```powershell
+Inside the `briefready` folder, install all packages listed in `package.json` and `package-lock.json`:
+
+- **Command Prompt / macOS / Linux / Git Bash:**
+  ```bash
+  npm install
+  ```
+- **Windows PowerShell (recommended if `.ps1` scripts are restricted):**
+  ```powershell
+  npm.cmd install
+  ```
+
+This recreates the `node_modules/` folder automatically with the exact locked versions of React, Vite, Tailwind CSS, Lucide Icons, and Vitest.
+
+---
+
+### Step 4: Run BriefReady Locally
+
+**Option A — One-Click Launcher (Windows only):**
+Double-click [`start-briefready.bat`](./start-briefready.bat) in File Explorer.
+It automatically detects Node.js (or `fnm`), installs `node_modules` if missing, starts the dev server, and opens BriefReady in your browser.
+
+**Option B — From Terminal:**
+```bash
+npm run dev
+```
+*(Or `npm.cmd run dev` in Windows PowerShell.)*
+
+Then open the URL shown in the terminal (usually `http://localhost:5173/`).
+
+---
+
+## Testing & Production Build
+
+Run the automated test suite (Vitest + React Testing Library):
+```bash
+npm test
+# or in Windows PowerShell:
 npm.cmd test
+```
+
+Create an optimized production build (outputs to `dist/`):
+```bash
+npm run build
+# or in Windows PowerShell:
 npm.cmd run build
 ```
 
-## Connecting Backend APIs (Supabase Edge Functions + Gemini)
+Preview the production build locally:
+```bash
+npm run preview
+```
 
-See [`API_CONTRACT.md`](./API_CONTRACT.md) or click **Local Engine Ready / Live API Connected** in the top navigation bar to configure `VITE_SUPABASE_URL` / `VITE_API_BASE_URL` at runtime.
+---
+
+## Connecting the Backend API (Optional)
+
+BriefReady works out of the box using its built-in rule-based & discovery engine (`src/services/analyzerEngine.js`), storing projects locally in `localStorage`.
+
+When connecting to the team's **Supabase Edge Functions + Gemini API**:
+1. Copy `.env.example` to `.env.local`:
+   ```bash
+   cp .env.example .env.local
+   ```
+2. Fill in `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` (or `VITE_API_BASE_URL`), **or** click **Local Engine Ready** in the top navigation bar inside the running app to enter endpoint credentials at runtime.
+3. Full request/response schemas are documented in [`API_CONTRACT.md`](./API_CONTRACT.md).
+
+---
+
+## Implemented Workflow (Steps 1–10)
+
+| Step | Screen / Feature | File |
+| --- | --- | --- |
+| 1 | Role Selection (`I am a Freelancer` / `I am a Client/User`) | [`src/pages/RoleSelectionPage.jsx`](./src/pages/RoleSelectionPage.jsx) |
+| 2 | Freelancer Dashboard (KPIs, New Project, Recent Projects) | [`src/pages/DashboardPage.jsx`](./src/pages/DashboardPage.jsx) |
+| 3 | Create New Project Form | [`src/pages/CreateProjectPage.jsx`](./src/pages/CreateProjectPage.jsx) |
+| 4 | Enter Client Request (4,000 char limit, privacy note, immutable text) | [`src/pages/EnterRequestPage.jsx`](./src/pages/EnterRequestPage.jsx) |
+| 5 | Analysis Results (Original text + Confirmed / Unclear / Missing + click-to-highlight) | [`src/components/workspace/AnalysisResultsTab.jsx`](./src/components/workspace/AnalysisResultsTab.jsx) |
+| 6 | Project Brief (Confirmed facts only, `"To be confirmed"` slots, Edit/Save/Copy/Export) | [`src/components/workspace/ProjectBriefTab.jsx`](./src/components/workspace/ProjectBriefTab.jsx) |
+| 7 | Deliverables Checklist (Confirmed / To Be Confirmed / Missing, Edit & Copy) | [`src/components/workspace/DeliverablesTab.jsx`](./src/components/workspace/DeliverablesTab.jsx) |
+| 8 | Client Clarification Questions (Edit, Reorder, Remove, Select, Copy Selected) | [`src/components/workspace/QuestionsTab.jsx`](./src/components/workspace/QuestionsTab.jsx) |
+| 9 | Client Answers & Re-analysis (Updates findings/brief while keeping original unchanged) | [`src/components/workspace/ReanalysisTab.jsx`](./src/components/workspace/ReanalysisTab.jsx) |
+| 10 | My Projects (Search, Filter, Sort, View, Edit/Reopen, Delete) | [`src/pages/MyProjectsPage.jsx`](./src/pages/MyProjectsPage.jsx) |
+| Bonus | Client Guided Intake (Plain-language cards + `"I'm not sure yet"`) | [`src/pages/ClientGuidedPage.jsx`](./src/pages/ClientGuidedPage.jsx) |
+
+---
+
+## Troubleshooting
+
+| Problem | Cause & Fix |
+| --- | --- |
+| `'git' is not recognized` or `'node' is not recognized` | Git or Node.js wasn't installed yet, or the terminal was already open before installation. Install the tool from Step 1 and open a **brand-new** terminal window. |
+| `npm.ps1 cannot be loaded because running scripts is disabled` | Windows PowerShell blocks `.ps1` wrapper scripts by default. Simply use **`npm.cmd`** (`npm.cmd install`, `npm.cmd run dev`, `npm.cmd test`), or use Command Prompt (`cmd`) / Git Bash instead of PowerShell. |
+| Port `5173` is already in use | Another process is using port 5173. Run `npm.cmd run dev -- --port 3000` to launch on port 3000 instead. |
+| Want to restore the starter sample projects | Click **Local Engine Ready** in the top navigation bar → **Reset Sample Projects**. |
+
+---
+
+## Tech Stack
+
+- **React 19** + **Vite 8**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **Lucide React** (icons)
+- **Vitest** + **React Testing Library** (unit & workflow tests)
