@@ -1,0 +1,16 @@
+# Dependencies (recreated via `npm install` from package.json + package-lock.json)
+node_modules/
+
+# Production build output (recreated via `npm run build`)
+dist/
+
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+
+# Logs & OS files
+npm-debug.log*
+*.log
+.DS_Store
+Thumbs.db
